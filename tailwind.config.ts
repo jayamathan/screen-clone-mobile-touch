@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,6 +62,13 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				tickit: {
+					teal: '#007168',
+					orange: '#FF5722',
+					gray: '#f5f5f5',
+					'light-gray': '#f8f8f8',
+					'dark-gray': '#4a4a4a'
 				}
 			},
 			borderRadius: {
