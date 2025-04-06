@@ -1,4 +1,3 @@
-
 import React from 'react';
 import StatusBar from '@/components/StatusBar';
 import BottomNavigation from '@/components/BottomNavigation';
@@ -8,7 +7,7 @@ import ChatButton from '@/components/ChatButton';
 import SmartRewardsSection from '@/components/SmartRewardsSection';
 import FeatureButtons from '@/components/FeatureButtons';
 import PredictiveJourney from '@/components/PredictiveJourney';
-import IntelligentNotification from '@/components/IntelligentNotification';
+import IntelligentNotification, { useIntelligentNotifications } from '@/components/IntelligentNotification';
 
 const categories = [
   { title: 'Grocery', icon: '🛒', path: '/grocery', image: 'https://images.unsplash.com/photo-1604719312566-8912e9c8a47a?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
@@ -44,12 +43,15 @@ const hotspots = [
 ];
 
 const HomePage = () => {
-  // Initialize the notification system
-  const { notifications, unreadCount } = IntelligentNotification().useIntelligentNotifications();
+  // Initialize the notification system - fixed by directly using the hook
+  const { notifications, unreadCount } = useIntelligentNotifications();
   
   return (
     <div className="pb-24 bg-gray-50">
       <StatusBar unreadCount={unreadCount} />
+      
+      {/* Add the IntelligentNotification component to enable notifications */}
+      <IntelligentNotification />
       
       <div className="p-4">
         <div className="flex justify-between items-center mb-2">
@@ -74,10 +76,8 @@ const HomePage = () => {
           </div>
         </div>
 
-        {/* Smart Rewards Section */}
         <SmartRewardsSection />
 
-        {/* Predictive Journey Section */}
         <div className="mb-6">
           <PredictiveJourney compact={true} />
         </div>
