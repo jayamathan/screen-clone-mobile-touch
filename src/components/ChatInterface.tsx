@@ -47,16 +47,25 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ onClose }) => {
     setMessages(prev => [...prev, userMessage]);
     setInput('');
     
-    // Simulate AI response
+    // Simulate AI response with better, more specific responses
     setTimeout(() => {
-      let response = "I'm processing your request...";
+      let response = "";
+      const query = input.toLowerCase();
       
-      if (input.toLowerCase().includes('reward') || input.toLowerCase().includes('offer')) {
-        response = "We have several rewards that might interest you! Check the Smart Rewards section on the home page for personalized recommendations.";
-      } else if (input.toLowerCase().includes('point') || input.toLowerCase().includes('redeem')) {
-        response = "You currently have 0 redeem points. You can earn points by shopping at our partner stores!";
-      } else if (input.toLowerCase().includes('help') || input.toLowerCase().includes('support')) {
-        response = "I'm here to help! You can ask me about rewards, points, partners, or any other Tickit feature.";
+      if (query.includes('reward') || query.includes('offer')) {
+        response = "Based on your shopping patterns, I've curated some personalized rewards for you! Check out Al Baik with 5% cashback on your next purchase, or explore The Dubai Mall where you can earn 3% on all shopping. Would you like me to show you more options or help you redeem these rewards?";
+      } else if (query.includes('point') || query.includes('redeem')) {
+        response = "You currently have 0 redeem points. You need to reach 50 points to generate your virtual card! Points are earned at different rates (0.5%-10%) depending on the partner. For example, dining at Al Baik earns 5% back. Would you like to see which partners offer the highest points rates?";
+      } else if (query.includes('card') || query.includes('virtual')) {
+        response = "Your virtual card will be available once you accumulate 50 points. This card can be used at any of our partner stores for exclusive discounts. Keep shopping with our partners to earn those points faster!";
+      } else if (query.includes('partner') || query.includes('store')) {
+        response = "We have numerous partners across Dubai including Al Baik, Carrefour, The Dubai Mall, Roxy Cinemas, and many more! Each partner offers different cashback rates. Which category interests you most - dining, shopping, entertainment, or grocery?";
+      } else if (query.includes('help') || query.includes('support')) {
+        response = "I'm here to help with all your Tickit needs! You can ask about rewards, points, partners, or redeeming offers. If you need to speak with a human agent, tap the 'Contact our advisors' button in the app.";
+      } else if (query.includes('how') && query.includes('work')) {
+        response = "Tickit works in 3 simple steps: 1) Shop at our partner stores 2) Earn points based on your purchases (0.5%-10% back) 3) Redeem your points once you reach 50 points minimum. Would you like me to explain any of these steps in more detail?";
+      } else {
+        response = "Thank you for your message. I can help you explore rewards, check your points balance, learn about our partners, or guide you through the redemption process. What would you like to know more about?";
       }
       
       const botMessage = {
@@ -125,9 +134,6 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ onClose }) => {
             >
               <Send className="w-5 h-5" />
             </button>
-          </div>
-          <div className="mt-2 text-xs text-gray-500 text-center">
-            You can also reach us on WhatsApp at +971 50 123 4567
           </div>
         </div>
       </div>

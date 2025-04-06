@@ -3,6 +3,7 @@ import React from 'react';
 import StatusBar from '@/components/StatusBar';
 import BottomNavigation from '@/components/BottomNavigation';
 import InfoCard from '@/components/InfoCard';
+import { Link } from 'react-router-dom';
 
 const ProfilePage = () => {
   return (
@@ -19,17 +20,22 @@ const ProfilePage = () => {
         </div>
         
         <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="bg-white p-4 rounded-lg shadow-sm text-center">
+          <Link to="/redeem-points" className="bg-white p-4 rounded-lg shadow-sm text-center">
             <p className="text-gray-500 text-sm">Earned Points</p>
-            <h3 className="text-2xl font-bold text-tickit-teal">1,250</h3>
-          </div>
-          <div className="bg-white p-4 rounded-lg shadow-sm text-center">
+            <h3 className="text-2xl font-bold text-tickit-teal">0</h3>
+          </Link>
+          <Link to="/redeem-points" className="bg-white p-4 rounded-lg shadow-sm text-center">
             <p className="text-gray-500 text-sm">Rewards</p>
-            <h3 className="text-2xl font-bold text-tickit-orange">5</h3>
-          </div>
+            <h3 className="text-2xl font-bold text-tickit-orange">0</h3>
+          </Link>
         </div>
         
-        <InfoCard title="Get to know Tickit" bgColor="bg-tickit-orange">
+        <InfoCard 
+          title="Get to know Tickit" 
+          bgColor="bg-tickit-orange"
+          buttonText="Explore Rewards"
+          onButtonClick={() => window.location.href = '/redeem-points'}
+        >
           <p className="text-sm">Add a new card and EARN beyond! Start earning rewards with every purchase on your ENBD credit card!</p>
         </InfoCard>
         

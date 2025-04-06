@@ -9,7 +9,7 @@ const mockRewards = [
     title: 'Al Baik',
     category: 'Dining',
     cashback: '5%',
-    image: '/lovable-uploads/f4affb62-3ad7-4ecb-bcaf-4ea6b49339da.png',
+    image: 'https://images.unsplash.com/photo-1513639776629-7b61b0ac49cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80',
     reason: 'Based on your recent dining preferences'
   },
   {
@@ -17,7 +17,7 @@ const mockRewards = [
     title: 'The Dubai Mall',
     category: 'Shopping',
     cashback: '3%',
-    image: '/lovable-uploads/1a507031-35a1-4ed0-8d39-b1b5dc426009.png',
+    image: 'https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80',
     reason: 'You visited this location recently'
   },
   {
@@ -25,7 +25,7 @@ const mockRewards = [
     title: 'Carrefour',
     category: 'Grocery',
     cashback: '2%',
-    image: '/lovable-uploads/f4affb62-3ad7-4ecb-bcaf-4ea6b49339da.png',
+    image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80',
     reason: 'Popular this week'
   },
 ];

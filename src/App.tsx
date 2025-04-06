@@ -10,6 +10,7 @@ import Grocery from "./pages/Grocery";
 import Activity from "./pages/Activity";
 import Profile from "./pages/Profile";
 import Brands from "./pages/Brands";
+import RedeemPoints from "./pages/RedeemPoints";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/activity" element={<Activity />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/brands" element={<Brands />} />
+          <Route path="/redeem-points" element={<RedeemPoints />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

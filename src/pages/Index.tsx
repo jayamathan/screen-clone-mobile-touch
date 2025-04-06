@@ -6,7 +6,6 @@ import CategoryCard from '@/components/CategoryCard';
 import StoreItem from '@/components/StoreItem';
 import ChatButton from '@/components/ChatButton';
 import SmartRewardsSection from '@/components/SmartRewardsSection';
-import WhatsAppInfoCard from '@/components/WhatsAppInfoCard';
 
 const categories = [
   { title: 'Grocery', icon: '🛒', path: '/grocery' },
@@ -18,7 +17,7 @@ const categories = [
 ];
 
 const destinations = [
-  { id: 1, name: 'Al Khawaneej Walk', image: '/lovable-uploads/1a507031-35a1-4ed0-8d39-b1b5dc426009.png' }
+  { id: 1, name: 'Al Khawaneej Walk', image: 'https://images.unsplash.com/photo-1616578492900-ea5a8fc6c341?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80' }
 ];
 
 const partners = [
@@ -94,9 +93,6 @@ const HomePage = () => {
           ))}
         </div>
 
-        {/* WhatsApp Info Card */}
-        <WhatsAppInfoCard />
-
         <div className="mb-6">
           <h3 className="font-bold text-lg mb-2">Dive deeper into Tickit</h3>
           <div className="flex space-x-4 mb-4 overflow-x-auto scrollbar-none">
@@ -109,7 +105,7 @@ const HomePage = () => {
           </div>
 
           <div className="bg-white rounded-lg shadow-sm p-4 mb-4 relative overflow-hidden">
-            <div className="absolute inset-0 opacity-30 bg-cover" style={{ backgroundImage: "url('/lovable-uploads/f4affb62-3ad7-4ecb-bcaf-4ea6b49339da.png')" }} />
+            <div className="absolute inset-0 opacity-30 bg-cover" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1498654896293-37aacf113fd9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')" }} />
             <div className="relative z-10">
               <div className="text-4xl font-bold mb-2">
                 <div className="flex items-baseline">
