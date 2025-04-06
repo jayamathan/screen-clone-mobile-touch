@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { MapPin, Clock, Tag, ShoppingBag } from 'lucide-react';
+import { MapPin, Clock, Tag, ShoppingBag, Coffee, Utensils } from 'lucide-react';
 
 interface NotificationType {
   id: string;
@@ -19,7 +19,7 @@ const mockNotifications: NotificationType[] = [
     id: '1',
     type: 'location',
     title: 'Al Baik nearby',
-    message: 'You're near Al Baik! Earn 5% cashback on your order today.',
+    message: "You're near Al Baik! Earn 5% cashback on your order today.",
     icon: <MapPin />,
     timestamp: new Date(),
     read: false,
@@ -48,7 +48,7 @@ const mockNotifications: NotificationType[] = [
     id: '4',
     type: 'offer',
     title: 'Special offer expires soon',
-    message: 'Your 15% cashback at The Dubai Mall expires today. Don't miss out!',
+    message: "Your 15% cashback at The Dubai Mall expires today. Don't miss out!",
     icon: <Tag />,
     timestamp: new Date(Date.now() - 172800000),
     read: false,
