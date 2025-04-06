@@ -10,7 +10,12 @@ const StatusBar = () => {
         <h1 className="text-2xl font-bold text-tickit-teal">tickit</h1>
       </Link>
       <div className="flex items-center gap-4">
-        <Bell className="w-6 h-6" />
+        <div className="relative">
+          <Bell className="w-6 h-6" />
+          <span className="absolute -top-1 -right-1 bg-tickit-orange text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+            2
+          </span>
+        </div>
         <Menu className="w-6 h-6" />
       </div>
     </div>

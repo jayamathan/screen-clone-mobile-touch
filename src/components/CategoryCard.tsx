@@ -9,16 +9,24 @@ interface CategoryCardProps {
 }
 
 const CategoryCard: React.FC<CategoryCardProps> = ({ title, icon, path }) => {
-  const Component = path ? Link : 'div';
-  const props = path ? { to: path } : {};
+  if (path) {
+    return (
+      <Link to={path} className="flex flex-col items-center p-3 bg-white rounded-lg">
+        <div className="flex items-center justify-center w-10 h-10">
+          <div className="text-2xl">{icon}</div>
+        </div>
+        <span className="text-xs mt-2 text-center">{title}</span>
+      </Link>
+    );
+  }
   
   return (
-    <Component {...props} className="flex flex-col items-center p-3 bg-white rounded-lg">
+    <div className="flex flex-col items-center p-3 bg-white rounded-lg">
       <div className="flex items-center justify-center w-10 h-10">
         <div className="text-2xl">{icon}</div>
       </div>
       <span className="text-xs mt-2 text-center">{title}</span>
-    </Component>
+    </div>
   );
 };
 

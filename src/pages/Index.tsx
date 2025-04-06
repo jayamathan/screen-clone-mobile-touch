@@ -4,6 +4,9 @@ import StatusBar from '@/components/StatusBar';
 import BottomNavigation from '@/components/BottomNavigation';
 import CategoryCard from '@/components/CategoryCard';
 import StoreItem from '@/components/StoreItem';
+import ChatButton from '@/components/ChatButton';
+import SmartRewardsSection from '@/components/SmartRewardsSection';
+import WhatsAppInfoCard from '@/components/WhatsAppInfoCard';
 
 const categories = [
   { title: 'Grocery', icon: '🛒', path: '/grocery' },
@@ -70,6 +73,9 @@ const HomePage = () => {
           </div>
         </div>
 
+        {/* Smart Rewards Section */}
+        <SmartRewardsSection />
+
         <div className="relative bg-tickit-teal rounded-lg p-4 mb-6">
           <h3 className="text-white text-xl font-bold mb-2">Get to know Tickit</h3>
           <button className="absolute bottom-4 right-4 bg-tickit-orange text-white px-3 py-1 rounded text-xs">
@@ -87,6 +93,9 @@ const HomePage = () => {
             />
           ))}
         </div>
+
+        {/* WhatsApp Info Card */}
+        <WhatsAppInfoCard />
 
         <div className="mb-6">
           <h3 className="font-bold text-lg mb-2">Dive deeper into Tickit</h3>
@@ -189,6 +198,7 @@ const HomePage = () => {
         </div>
       </div>
       
+      <ChatButton />
       <BottomNavigation />
     </div>
   );
