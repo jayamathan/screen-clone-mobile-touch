@@ -6,14 +6,17 @@ import CategoryCard from '@/components/CategoryCard';
 import StoreItem from '@/components/StoreItem';
 import ChatButton from '@/components/ChatButton';
 import SmartRewardsSection from '@/components/SmartRewardsSection';
+import FeatureButtons from '@/components/FeatureButtons';
+import PredictiveJourney from '@/components/PredictiveJourney';
+import IntelligentNotification from '@/components/IntelligentNotification';
 
 const categories = [
-  { title: 'Grocery', icon: '🛒', path: '/grocery' },
-  { title: 'Entertainment', icon: '🍿', path: '/entertainment' },
-  { title: 'Beauty and Accessories', icon: '💄', path: '/beauty' },
-  { title: 'Dining', icon: '🍽️', path: '/dining' },
-  { title: 'Shopping', icon: '👜', path: '/shopping' },
-  { title: 'Services', icon: '🔧', path: '/services' },
+  { title: 'Grocery', icon: '🛒', path: '/grocery', image: 'https://images.unsplash.com/photo-1604719312566-8912e9c8a47a?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
+  { title: 'Entertainment', icon: '🍿', path: '/entertainment', image: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
+  { title: 'Beauty and Accessories', icon: '💄', path: '/beauty', image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
+  { title: 'Dining', icon: '🍽️', path: '/dining', image: 'https://images.unsplash.com/photo-1484659619207-9165d119dafe?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
+  { title: 'Shopping', icon: '👜', path: '/shopping', image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
+  { title: 'Services', icon: '🔧', path: '/services', image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80' },
 ];
 
 const destinations = [
@@ -21,33 +24,32 @@ const destinations = [
 ];
 
 const partners = [
-  { id: 1, name: 'Roxy Cinemas', logo: '/placeholder.svg' },
-  { id: 2, name: 'Waitrose', logo: '/placeholder.svg' },
-  { id: 3, name: 'Virgin Megastore', logo: '/placeholder.svg' },
-  { id: 4, name: 'Mumzworld', logo: '/placeholder.svg' },
-  { id: 5, name: 'Noon', logo: '/placeholder.svg' },
-  { id: 6, name: 'Zed', logo: '/placeholder.svg' },
+  { id: 1, name: 'Roxy Cinemas', logo: 'https://images.unsplash.com/photo-1585647347384-2523927c85fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 2, name: 'Waitrose', logo: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 3, name: 'Virgin Megastore', logo: 'https://images.unsplash.com/photo-1604423062307-55bcdb8e36ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 4, name: 'Mumzworld', logo: 'https://images.unsplash.com/photo-1526766917119-8fc0b8178e2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 5, name: 'Noon', logo: 'https://images.unsplash.com/photo-1561069934-eee225952461?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 6, name: 'Zed', logo: 'https://images.unsplash.com/photo-1560243563-062bfc001d68?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
 ];
 
 const hotspots = [
-  { id: 1, name: 'ROVE Hotels', logo: '/placeholder.svg' },
-  { id: 2, name: 'Yellow Tomato', logo: '/placeholder.svg' },
-  { id: 3, name: 'NAVA', logo: '/placeholder.svg' },
-  { id: 4, name: 'Candylicious', logo: '/placeholder.svg' },
-  { id: 5, name: 'BOSE', logo: '/placeholder.svg' },
-  { id: 6, name: 'Sunglass Hut', logo: '/placeholder.svg' },
-  { id: 7, name: 'KIKO', logo: '/placeholder.svg' },
-  { id: 8, name: 'JYSK', logo: '/placeholder.svg' },
-  { id: 9, name: 'EATALY', logo: '/placeholder.svg' },
-  { id: 10, name: 'COSTCO', logo: '/placeholder.svg' },
-  { id: 11, name: 'MISSONI', logo: '/placeholder.svg' },
-  { id: 12, name: 'MARHABA', logo: '/placeholder.svg' },
+  { id: 1, name: 'ROVE Hotels', logo: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 2, name: 'Yellow Tomato', logo: 'https://images.unsplash.com/photo-1594007759138-855170ec8dc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 3, name: 'NAVA', logo: 'https://images.unsplash.com/photo-1572635196184-84e35138cf62?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 4, name: 'Candylicious', logo: 'https://images.unsplash.com/photo-1581798459919-959908b1a6aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 5, name: 'BOSE', logo: 'https://images.unsplash.com/photo-1585298723682-7115561c51b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 6, name: 'Sunglass Hut', logo: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 7, name: 'KIKO', logo: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
+  { id: 8, name: 'JYSK', logo: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80' },
 ];
 
 const HomePage = () => {
+  // Initialize the notification system
+  const { notifications, unreadCount } = IntelligentNotification().useIntelligentNotifications();
+  
   return (
     <div className="pb-24 bg-gray-50">
-      <StatusBar />
+      <StatusBar unreadCount={unreadCount} />
       
       <div className="p-4">
         <div className="flex justify-between items-center mb-2">
@@ -75,6 +77,11 @@ const HomePage = () => {
         {/* Smart Rewards Section */}
         <SmartRewardsSection />
 
+        {/* Predictive Journey Section */}
+        <div className="mb-6">
+          <PredictiveJourney compact={true} />
+        </div>
+
         <div className="relative bg-tickit-teal rounded-lg p-4 mb-6">
           <h3 className="text-white text-xl font-bold mb-2">Get to know Tickit</h3>
           <button className="absolute bottom-4 right-4 bg-tickit-orange text-white px-3 py-1 rounded text-xs">
@@ -89,6 +96,7 @@ const HomePage = () => {
               title={category.title} 
               icon={category.icon} 
               path={category.path} 
+              image={category.image}
             />
           ))}
         </div>
@@ -137,8 +145,8 @@ const HomePage = () => {
           <h3 className="font-bold text-lg mb-2">Connect with our partners</h3>
           <div className="flex flex-wrap gap-4 mb-2">
             {partners.map(partner => (
-              <div key={partner.id} className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
-                <img src={partner.logo} alt={partner.name} className="w-8 h-8" />
+              <div key={partner.id} className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden">
+                <img src={partner.logo} alt={partner.name} className="w-full h-full object-cover" />
               </div>
             ))}
           </div>
@@ -164,8 +172,8 @@ const HomePage = () => {
           <h3 className="font-bold text-lg mb-2">Hotspots for Tickit points</h3>
           <div className="grid grid-cols-4 gap-4">
             {hotspots.slice(0, 8).map(hotspot => (
-              <div key={hotspot.id} className="bg-white rounded-lg p-2 h-16 flex items-center justify-center">
-                <img src={hotspot.logo} alt={hotspot.name} className="max-w-full max-h-full" />
+              <div key={hotspot.id} className="bg-white rounded-lg p-2 h-16 flex items-center justify-center overflow-hidden">
+                <img src={hotspot.logo} alt={hotspot.name} className="max-w-full max-h-full object-cover" />
               </div>
             ))}
           </div>
@@ -195,6 +203,7 @@ const HomePage = () => {
       </div>
       
       <ChatButton />
+      <FeatureButtons />
       <BottomNavigation />
     </div>
   );

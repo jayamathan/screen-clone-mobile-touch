@@ -1,29 +1,30 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Send, Bot } from 'lucide-react';
+import { User, Bot, Send, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 interface Message {
-  id: number;
+  id: string;
   text: string;
-  isUser: boolean;
+  sender: 'user' | 'bot';
   timestamp: Date;
 }
 
-interface ChatInterfaceProps {
-  onClose: () => void;
-}
-
-const ChatInterface: React.FC<ChatInterfaceProps> = ({ onClose }) => {
+const ChatInterface: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
-    { 
-      id: 1, 
-      text: "Hello! I'm your Tickit assistant. How can I help you with rewards, offers, or any questions about Tickit?", 
-      isUser: false, 
-      timestamp: new Date() 
+    {
+      id: '1',
+      text: "Hello! I'm your Tickit Assistant. How can I help you today?",
+      sender: 'bot',
+      timestamp: new Date()
     }
   ]);
-  const [input, setInput] = useState('');
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef<null | HTMLDivElement>(null);
+  const { toast } = useToast();
   
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -33,108 +34,173 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ onClose }) => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSend = () => {
-    if (input.trim() === '') return;
+  // Process the user query and generate a contextual response
+  const processQuery = (query: string): string => {
+    const lowerQuery = query.toLowerCase();
     
-    // Add user message
-    const userMessage = {
-      id: messages.length + 1,
+    if (lowerQuery.includes('earn') && lowerQuery.includes('points')) {
+      return "You can earn Tickit points by shopping with our partner merchants. Currently, you earn between 0.5% to 10% cashback as points when you make purchases. The exact percentage is shown next to each merchant's logo in the app. You can also earn bonus points through special promotions and by referring friends!";
+    } 
+    else if (lowerQuery.includes('redeem') && lowerQuery.includes('points')) {
+      return "You can redeem your Tickit points once you've accumulated enough value. 1 Tickit point = AED 0.04. Once you reach AED 40 (about 1,000 points), you can generate a virtual card and access special rewards with our partners. To check your current points and available rewards, visit the 'Redeem Points' section.";
+    }
+    else if (lowerQuery.includes('virtual') && lowerQuery.includes('card')) {
+      return "The Tickit virtual card is available once you earn at least 50 points. When you reach this threshold, you'll be able to generate your card in the 'Redeem Points' section. The virtual card can be used for special discounts and offers at our partner locations.";
+    }
+    else if (lowerQuery.includes('location') && (lowerQuery.includes('track') || lowerQuery.includes('privacy'))) {
+      return "Tickit uses your location only when you give permission and have the app open. We use this data to provide you with relevant nearby offers and rewards. You can adjust your location permissions in your device settings or in the app's notification preferences section.";
+    }
+    else if (lowerQuery.includes('partner') || lowerQuery.includes('store') || lowerQuery.includes('merchant')) {
+      return "Tickit has partnerships with numerous merchants across categories like dining, shopping, entertainment, and groceries. Some of our popular partners include Al Baik, Carrefour, The Dubai Mall, Roxy Cinemas, and many more. You can explore all our partners in the 'Brands' section of the app.";
+    }
+    else if (lowerQuery.includes('notification')) {
+      return "You can customize your notification preferences in the app settings. We offer several types of notifications including location-based alerts, special offers, points updates, and personalized recommendations. You can enable or disable each category based on your preferences.";
+    }
+    else if (lowerQuery.includes('refer') && (lowerQuery.includes('friend') || lowerQuery.includes('someone'))) {
+      return "You can refer friends to Tickit by tapping on the 'Refer a friend' option at the bottom of the home screen. For each friend who signs up using your referral code, you both receive bonus points when they make their first qualifying transaction!";
+    }
+    else if (lowerQuery.includes('visual') && lowerQuery.includes('search')) {
+      return "The Visual Search feature allows you to take photos of products, storefronts, or logos to instantly find related rewards and cashback offers. Just tap the camera icon in the bottom right corner to access this feature. It's a quick way to discover if there are rewards available for what you're looking at!";
+    }
+    else if (lowerQuery.includes('journey') || lowerQuery.includes('predict')) {
+      return "Our Predictive Journey feature analyzes your habits and preferences to anticipate where you might go during your day, suggesting relevant rewards before you even search for them. You can view your predicted journey by tapping the compass icon in the app. This helps you maximize your rewards throughout the day!";
+    }
+    else {
+      return "I'm here to help with any questions about Tickit rewards, points, partner merchants, or how to get the most out of your experience. You can ask about earning or redeeming points, our partner stores, special features like Visual Search or Predictive Journey, or anything else related to Tickit!";
+    }
+  };
+
+  const handleSend = () => {
+    if (!input.trim()) return;
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
       text: input,
-      isUser: true,
+      sender: 'user',
       timestamp: new Date()
     };
     
     setMessages(prev => [...prev, userMessage]);
     setInput('');
+    setIsTyping(true);
     
-    // Simulate AI response with better, more specific responses
+    // Simulate thinking time
     setTimeout(() => {
-      let response = "";
-      const query = input.toLowerCase();
-      
-      if (query.includes('reward') || query.includes('offer')) {
-        response = "Based on your shopping patterns, I've curated some personalized rewards for you! Check out Al Baik with 5% cashback on your next purchase, or explore The Dubai Mall where you can earn 3% on all shopping. Would you like me to show you more options or help you redeem these rewards?";
-      } else if (query.includes('point') || query.includes('redeem')) {
-        response = "You currently have 0 redeem points. You need to reach 50 points to generate your virtual card! Points are earned at different rates (0.5%-10%) depending on the partner. For example, dining at Al Baik earns 5% back. Would you like to see which partners offer the highest points rates?";
-      } else if (query.includes('card') || query.includes('virtual')) {
-        response = "Your virtual card will be available once you accumulate 50 points. This card can be used at any of our partner stores for exclusive discounts. Keep shopping with our partners to earn those points faster!";
-      } else if (query.includes('partner') || query.includes('store')) {
-        response = "We have numerous partners across Dubai including Al Baik, Carrefour, The Dubai Mall, Roxy Cinemas, and many more! Each partner offers different cashback rates. Which category interests you most - dining, shopping, entertainment, or grocery?";
-      } else if (query.includes('help') || query.includes('support')) {
-        response = "I'm here to help with all your Tickit needs! You can ask about rewards, points, partners, or redeeming offers. If you need to speak with a human agent, tap the 'Contact our advisors' button in the app.";
-      } else if (query.includes('how') && query.includes('work')) {
-        response = "Tickit works in 3 simple steps: 1) Shop at our partner stores 2) Earn points based on your purchases (0.5%-10% back) 3) Redeem your points once you reach 50 points minimum. Would you like me to explain any of these steps in more detail?";
-      } else {
-        response = "Thank you for your message. I can help you explore rewards, check your points balance, learn about our partners, or guide you through the redemption process. What would you like to know more about?";
-      }
-      
-      const botMessage = {
-        id: messages.length + 2,
+      const response = processQuery(input);
+      const botMessage: Message = {
+        id: (Date.now() + 1).toString(),
         text: response,
-        isUser: false,
+        sender: 'bot',
         timestamp: new Date()
       };
       
       setMessages(prev => [...prev, botMessage]);
-    }, 1000);
+      setIsTyping(false);
+      
+      // If the user asked about a feature, show a toast with additional info
+      if (input.toLowerCase().includes('visual search')) {
+        toast({
+          title: "Try Visual Search",
+          description: "Tap the camera icon to scan products and find rewards!",
+          duration: 5000,
+        });
+      } else if (input.toLowerCase().includes('journey') || input.toLowerCase().includes('predict')) {
+        toast({
+          title: "Check Your Journey",
+          description: "Tap the compass icon to see your predicted stops today!",
+          duration: 5000,
+        });
+      }
+    }, 1500);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-end justify-center sm:items-center p-4">
-      <div className="bg-white rounded-t-lg sm:rounded-lg w-full max-w-md h-[70vh] flex flex-col">
-        <div className="flex items-center justify-between p-4 border-b">
-          <div className="flex items-center">
-            <div className="bg-tickit-teal p-2 rounded-full mr-2">
-              <Bot className="w-5 h-5 text-white" />
-            </div>
-            <h3 className="font-bold">Tickit Assistant</h3>
-          </div>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
-            <X className="w-5 h-5" />
+    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center p-4">
+      <div className="bg-white w-full max-w-md rounded-xl overflow-hidden flex flex-col h-[80vh] max-h-[600px]">
+        <div className="p-3 bg-tickit-teal text-white flex justify-between items-center">
+          <h2 className="font-bold text-lg">Tickit Assistant</h2>
+          <button onClick={onClose} className="p-1">
+            <X className="w-6 h-6" />
           </button>
         </div>
         
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-4 bg-gray-50">
           {messages.map(message => (
-            <div 
-              key={message.id} 
-              className={`mb-4 flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
+            <div
+              key={message.id}
+              className={`mb-4 flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
             >
-              <div 
-                className={`max-w-[80%] rounded-lg p-3 ${
-                  message.isUser 
-                    ? 'bg-tickit-teal text-white rounded-tr-none' 
-                    : 'bg-gray-100 text-gray-800 rounded-tl-none'
-                }`}
-              >
-                {message.text}
-                <div 
-                  className={`text-xs mt-1 ${message.isUser ? 'text-white/70' : 'text-gray-500'}`}
+              <div className={`flex items-start max-w-[80%] ${message.sender === 'user' ? 'flex-row-reverse' : ''}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                  message.sender === 'user' ? 'bg-tickit-orange ml-2' : 'bg-tickit-teal mr-2'
+                }`}>
+                  {message.sender === 'user' ? (
+                    <User className="w-4 h-4 text-white" />
+                  ) : (
+                    <Bot className="w-4 h-4 text-white" />
+                  )}
+                </div>
+                <div
+                  className={`rounded-2xl py-2 px-4 ${
+                    message.sender === 'user'
+                      ? 'bg-tickit-orange text-white rounded-tr-none'
+                      : 'bg-white text-gray-800 border rounded-tl-none'
+                  }`}
                 >
-                  {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {message.text}
+                  <div className={`text-xs mt-1 ${
+                    message.sender === 'user' ? 'text-white/70' : 'text-gray-400'
+                  }`}>
+                    {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </div>
                 </div>
               </div>
             </div>
           ))}
+          
+          {isTyping && (
+            <div className="mb-4 flex justify-start">
+              <div className="flex items-start max-w-[80%]">
+                <div className="w-8 h-8 rounded-full bg-tickit-teal flex items-center justify-center mr-2">
+                  <Bot className="w-4 h-4 text-white" />
+                </div>
+                <div className="bg-white border rounded-2xl py-2 px-4 rounded-tl-none">
+                  <div className="flex space-x-2 items-center">
+                    <div className="w-2 h-2 bg-gray-300 rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-gray-300 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2 h-2 bg-gray-300 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          
           <div ref={messagesEndRef} />
         </div>
         
-        <div className="p-4 border-t">
-          <div className="flex items-center">
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-              className="flex-1 border border-gray-300 rounded-l-lg p-2 focus:outline-none focus:border-tickit-teal"
-              placeholder="Type your message..."
-            />
-            <button 
-              onClick={handleSend} 
-              className="bg-tickit-teal text-white p-2 rounded-r-lg"
-            >
-              <Send className="w-5 h-5" />
-            </button>
-          </div>
+        <div className="p-3 border-t flex gap-2">
+          <textarea
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Type your message here..."
+            className="flex-1 bg-gray-100 rounded-lg py-2 px-3 focus:outline-none focus:ring-1 focus:ring-tickit-teal resize-none"
+            rows={1}
+          />
+          <Button 
+            onClick={handleSend} 
+            className="bg-tickit-teal hover:bg-tickit-teal/90 p-2 rounded-lg"
+            disabled={!input.trim()}
+          >
+            <Send className="w-5 h-5" />
+          </Button>
         </div>
       </div>
     </div>

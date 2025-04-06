@@ -11,6 +11,7 @@ import Activity from "./pages/Activity";
 import Profile from "./pages/Profile";
 import Brands from "./pages/Brands";
 import RedeemPoints from "./pages/RedeemPoints";
+import NotificationSettings from "./pages/NotificationSettings";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/profile" element={<Profile />} />
           <Route path="/brands" element={<Brands />} />
           <Route path="/redeem-points" element={<RedeemPoints />} />
+          <Route path="/notifications" element={<NotificationSettings />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

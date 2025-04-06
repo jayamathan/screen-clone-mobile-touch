@@ -5,28 +5,26 @@ import { Link } from 'react-router-dom';
 interface CategoryCardProps {
   title: string;
   icon: string;
-  path?: string;
+  path: string;
+  image?: string;
 }
 
-const CategoryCard: React.FC<CategoryCardProps> = ({ title, icon, path }) => {
-  if (path) {
-    return (
-      <Link to={path} className="flex flex-col items-center p-3 bg-white rounded-lg">
-        <div className="flex items-center justify-center w-10 h-10">
-          <div className="text-2xl">{icon}</div>
-        </div>
-        <span className="text-xs mt-2 text-center">{title}</span>
-      </Link>
-    );
-  }
-  
+const CategoryCard: React.FC<CategoryCardProps> = ({ title, icon, path, image }) => {
   return (
-    <div className="flex flex-col items-center p-3 bg-white rounded-lg">
-      <div className="flex items-center justify-center w-10 h-10">
-        <div className="text-2xl">{icon}</div>
+    <Link to={path} className="bg-white rounded-lg p-4 h-24 flex flex-col items-center justify-center shadow-sm hover:shadow-md transition-shadow">
+      <div className="text-center">
+        {image ? (
+          <div className="w-10 h-10 mb-2 overflow-hidden rounded-full mx-auto">
+            <img src={image} alt={title} className="w-full h-full object-cover" />
+          </div>
+        ) : (
+          <div className="text-2xl mb-2">
+            {icon}
+          </div>
+        )}
+        <div className="text-sm font-medium">{title}</div>
       </div>
-      <span className="text-xs mt-2 text-center">{title}</span>
-    </div>
+    </Link>
   );
 };
 
